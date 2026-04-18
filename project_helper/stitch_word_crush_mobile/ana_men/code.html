@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelime Ezme - Ana Ekran</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400..800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#c39461",
+                        "outline": "#996e3f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#b02500",
+                        "on-error": "#ffefec",
+                        "surface-container-low": "#ffeedf",
+                        "on-tertiary-fixed": "#003840",
+                        "primary": "#8d4a00",
+                        "outline-variant": "#d5a470",
+                        "surface-variant": "#ffd5ac",
+                        "secondary-dim": "#5f00e2",
+                        "primary-dim": "#7c4000",
+                        "on-secondary": "#f7f0ff",
+                        "secondary-fixed-dim": "#cdb9ff",
+                        "surface-bright": "#fff5ed",
+                        "on-secondary-fixed": "#3f009c",
+                        "error-dim": "#b92902",
+                        "surface-dim": "#ffcb94",
+                        "surface-container-highest": "#ffd5ac",
+                        "on-secondary-container": "#5500cd",
+                        "on-primary-container": "#442100",
+                        "on-surface": "#462800",
+                        "primary-fixed-dim": "#eb7f00",
+                        "on-surface-variant": "#7a5427",
+                        "tertiary-fixed": "#00e3fd",
+                        "secondary-container": "#d9caff",
+                        "on-primary-fixed": "#180800",
+                        "on-error-container": "#520c00",
+                        "on-background": "#462800",
+                        "background": "#fff5ed",
+                        "surface-container": "#ffe3ca",
+                        "tertiary-container": "#00e3fd",
+                        "primary-fixed": "#ff8a00",
+                        "secondary": "#6b1ef3",
+                        "surface": "#fff5ed",
+                        "tertiary": "#006571",
+                        "tertiary-dim": "#005863",
+                        "surface-tint": "#8d4a00",
+                        "inverse-surface": "#190b00",
+                        "on-tertiary-fixed-variant": "#005762",
+                        "inverse-primary": "#ff8a00",
+                        "on-tertiary": "#d8f8ff",
+                        "primary-container": "#ff8a00",
+                        "on-tertiary-container": "#004d57",
+                        "secondary-fixed": "#d9caff",
+                        "on-secondary-fixed-variant": "#6000e5",
+                        "on-primary-fixed-variant": "#512800",
+                        "tertiary-fixed-dim": "#00d4ec",
+                        "on-primary": "#fff0e7",
+                        "surface-container-high": "#ffdcbb",
+                        "error-container": "#f95630"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans"],
+                        "body": ["Plus Jakarta Sans"],
+                        "label": ["Plus Jakarta Sans"]
+                    }
+                }
+            }
+        }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                @apply bg-surface-bright/70 backdrop-blur-[24px];
+            }
+            .tactile-btn {
+                @apply active:scale-95 transition-transform duration-200 ease-out;
+            }
+            .glow-shadow {
+                @apply shadow-[0px_8px_24px_rgba(255,138,0,0.3)];
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen flex flex-col overflow-x-hidden relative selection:bg-primary-container selection:text-on-primary-container">
+<!-- Decorative Background Letters (Visual Flourish) -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-0 flex items-center justify-center opacity-10">
+<span class="absolute top-10 left-10 text-[8rem] font-black font-headline text-primary rotate-[-15deg]">K</span>
+<span class="absolute bottom-20 left-1/4 text-[6rem] font-black font-headline text-secondary rotate-[25deg]">E</span>
+<span class="absolute top-1/3 right-10 text-[10rem] font-black font-headline text-primary-dim rotate-[10deg]">L</span>
+<span class="absolute bottom-10 right-1/4 text-[7rem] font-black font-headline text-tertiary-dim rotate-[-20deg]">M</span>
+</div>
+<!-- TopAppBar Shell (From JSON) -->
+<header class="bg-[#fff5ed] dark:bg-[#1a1108] text-[#ff8a00] dark:text-[#ffb36e] font-['Plus_Jakarta_Sans'] font-bold text-[1.75rem] tracking-tight docked full-width top-0 shadow-[0px_8px_24px_rgba(141,74,0,0.06)] flex justify-between items-center w-full px-6 py-4 z-40 relative">
+<button aria-label="Menu" class="text-[#462800] dark:text-[#fff5ed] hover:scale-95 transition-transform active:scale-90 duration-200 flex items-center justify-center w-12 h-12 rounded-full hover:bg-surface-container-low">
+<span class="material-symbols-outlined text-3xl">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black text-[#ff8a00] italic">Kelime Ezme</h1>
+<button aria-label="Kullanıcı Profili" class="text-[#462800] dark:text-[#fff5ed] hover:scale-95 transition-transform active:scale-90 duration-200 flex items-center gap-2 px-3 py-2 rounded-full hover:bg-surface-container-low">
+<span class="font-body text-base font-semibold hidden sm:block text-on-surface">Oyuncu123</span>
+<span class="material-symbols-outlined text-3xl">account_circle</span>
+</button>
+<!-- Separation Line -->
+<div class="absolute bottom-0 left-0 bg-[#ffeedf] h-[1px] w-full"></div>
+</header>
+<!-- Main Canvas -->
+<main class="flex-grow flex flex-col items-center justify-center p-6 z-10 relative mt-8 mb-24 md:mb-0">
+<div class="w-full max-w-md flex flex-col gap-6">
+<!-- Hero Button: Yeni Oyun -->
+<button class="w-full h-32 tactile-btn bg-primary-container text-on-primary-container rounded-xl flex items-center justify-between px-8 glow-shadow group relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-r from-primary-fixed to-primary opacity-20 pointer-events-none"></div>
+<div class="flex flex-col items-start relative z-10">
+<span class="font-headline font-bold text-2xl tracking-tight">Yeni Oyun</span>
+<span class="font-body text-sm opacity-80 mt-1">Hemen oynamaya başla</span>
+</div>
+<div class="w-16 h-16 bg-surface/30 rounded-full flex items-center justify-center backdrop-blur-sm group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-4xl" style="font-variation-settings: 'FILL' 1;">play_arrow</span>
+</div>
+</button>
+<!-- Secondary Buttons Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-6 w-full">
+<!-- Skor Tablosu -->
+<button class="h-28 tactile-btn bg-surface-container-highest text-on-surface rounded-lg flex flex-col items-center justify-center gap-2 relative shadow-sm border border-outline-variant/15 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-secondary text-3xl">leaderboard</span>
+<span class="font-headline font-semibold text-lg">Skor Tablosu</span>
+<!-- Watermark -->
+<span class="material-symbols-outlined absolute right-2 bottom-2 text-surface-variant/40 text-5xl pointer-events-none">emoji_events</span>
+</button>
+<!-- Market -->
+<button class="h-28 tactile-btn bg-surface-container-highest text-on-surface rounded-lg flex flex-col items-center justify-center gap-2 relative shadow-sm border border-outline-variant/15 hover:bg-surface-container-high transition-colors">
+<span class="material-symbols-outlined text-tertiary-dim text-3xl">local_mall</span>
+<span class="font-headline font-semibold text-lg">Market</span>
+<!-- Watermark -->
+<span class="material-symbols-outlined absolute right-2 bottom-2 text-surface-variant/40 text-5xl pointer-events-none">shopping_bag</span>
+</button>
+</div>
+<!-- Optional: Daily Challenge Card to fill space and look premium -->
+<div class="w-full bg-surface-container-low rounded-lg p-6 mt-4 relative overflow-hidden shadow-sm">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary-dim/10 rounded-full blur-2xl -mr-10 -mt-10"></div>
+<h2 class="font-headline text-xl font-bold mb-2">Günün Kelimesi</h2>
+<p class="font-body text-sm text-on-surface-variant mb-4">Her gün yeni bir bulmaca seni bekliyor.</p>
+<div class="flex gap-2 justify-center">
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex items-center justify-center font-headline font-bold text-xl shadow-[0px_4px_12px_rgba(141,74,0,0.08)]">A</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex items-center justify-center font-headline font-bold text-xl shadow-[0px_4px_12px_rgba(141,74,0,0.08)]">L</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex items-center justify-center font-headline font-bold text-xl shadow-[0px_4px_12px_rgba(141,74,0,0.08)]">T</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex items-center justify-center font-headline font-bold text-xl shadow-[0px_4px_12px_rgba(141,74,0,0.08)]">I</div>
+<div class="w-12 h-12 bg-surface-container-highest rounded-sm flex items-center justify-center font-headline font-bold text-xl shadow-[0px_4px_12px_rgba(141,74,0,0.08)]">N</div>
+</div>
+</div>
+</div>
+</main>
+<!-- BottomNavBar Shell (From JSON) -->
+<nav class="bg-[#fff5ed]/80 dark:bg-[#1a1108]/80 backdrop-blur-xl text-[#ff8a00] font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold docked full-width bottom-0 rounded-t-[3rem] shadow-[0px_-8px_24px_rgba(107,30,243,0.06)] fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 md:hidden">
+<!-- Oyna (Active) -->
+<a class="flex flex-col items-center justify-center bg-[#ff8a00] text-[#442100] rounded-full px-5 py-2 scale-110 shadow-[0px_4px_12px_rgba(255,138,0,0.3)] active:scale-95 transition-all duration-150 bounce" href="#">
+<span class="material-symbols-outlined text-2xl mb-1" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span>Oyna</span>
+</a>
+<!-- Skor (Inactive) -->
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce px-3 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">leaderboard</span>
+<span>Skor</span>
+</a>
+<!-- Mağaza (Inactive) -->
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce px-3 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">local_mall</span>
+<span>Mağaza</span>
+</a>
+<!-- Ayarlar (Inactive) -->
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce px-3 py-2" href="#">
+<span class="material-symbols-outlined text-2xl mb-1">settings</span>
+<span>Ayarlar</span>
+</a>
+</nav>
+</body></html>

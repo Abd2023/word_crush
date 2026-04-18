@@ -1,0 +1,6 @@
+/dictionary_builder/target/
+/dictionary_builder/out/
+*.class
+.idea/
+*.iml
+*.log

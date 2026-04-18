@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelime Ezme - Mağaza</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-on-surface": "#c39461",
+                    "outline": "#996e3f",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#b02500",
+                    "on-error": "#ffefec",
+                    "surface-container-low": "#ffeedf",
+                    "on-tertiary-fixed": "#003840",
+                    "primary": "#8d4a00",
+                    "outline-variant": "#d5a470",
+                    "surface-variant": "#ffd5ac",
+                    "secondary-dim": "#5f00e2",
+                    "primary-dim": "#7c4000",
+                    "on-secondary": "#f7f0ff",
+                    "secondary-fixed-dim": "#cdb9ff",
+                    "surface-bright": "#fff5ed",
+                    "on-secondary-fixed": "#3f009c",
+                    "error-dim": "#b92902",
+                    "surface-dim": "#ffcb94",
+                    "surface-container-highest": "#ffd5ac",
+                    "on-secondary-container": "#5500cd",
+                    "on-primary-container": "#442100",
+                    "on-surface": "#462800",
+                    "primary-fixed-dim": "#eb7f00",
+                    "on-surface-variant": "#7a5427",
+                    "tertiary-fixed": "#00e3fd",
+                    "secondary-container": "#d9caff",
+                    "on-primary-fixed": "#180800",
+                    "on-error-container": "#520c00",
+                    "on-background": "#462800",
+                    "background": "#fff5ed",
+                    "surface-container": "#ffe3ca",
+                    "tertiary-container": "#00e3fd",
+                    "primary-fixed": "#ff8a00",
+                    "secondary": "#6b1ef3",
+                    "surface": "#fff5ed",
+                    "tertiary": "#006571",
+                    "tertiary-dim": "#005863",
+                    "surface-tint": "#8d4a00",
+                    "inverse-surface": "#190b00",
+                    "on-tertiary-fixed-variant": "#005762",
+                    "inverse-primary": "#ff8a00",
+                    "on-tertiary": "#d8f8ff",
+                    "primary-container": "#ff8a00",
+                    "on-tertiary-container": "#004d57",
+                    "secondary-fixed": "#d9caff",
+                    "on-secondary-fixed-variant": "#6000e5",
+                    "on-primary-fixed-variant": "#512800",
+                    "tertiary-fixed-dim": "#00d4ec",
+                    "on-primary": "#fff0e7",
+                    "surface-container-high": "#ffdcbb",
+                    "error-container": "#f95630"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "2rem",
+                    "xl": "3rem",
+                    "full": "9999px"
+            },
+            "spacing": {},
+            "fontFamily": {
+                    "headline": ["Plus Jakarta Sans"],
+                    "body": ["Plus Jakarta Sans"],
+                    "label": ["Plus Jakarta Sans"]
+            }
+          },
+        },
+      }
+    </script>
+<style type="text/tailwindcss">
+        @layer utilities {
+            .tactile-shadow {
+                box-shadow: 0px 8px 24px rgba(107, 30, 243, 0.06);
+            }
+            .primary-glow {
+                box-shadow: 0px 8px 24px rgba(141, 74, 0, 0.15);
+            }
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body min-h-screen antialiased selection:bg-primary-container selection:text-on-primary-container flex flex-col">
+<!-- TopAppBar JSON Component -->
+<div class="docked full-width top-0 fixed z-50 w-full flex flex-col">
+<div class="flex justify-between items-center w-full px-6 py-4 bg-[#fff5ed] shadow-[0px_8px_24px_rgba(141,74,0,0.06)]">
+<button class="text-[#ff8a00] hover:scale-95 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black text-[#ff8a00] italic text-[1.75rem] tracking-tight">Kelime Ezme</h1>
+<button class="text-[#ff8a00] hover:scale-95 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">account_circle</span>
+</button>
+</div>
+<div class="bg-[#ffeedf] h-[1px] w-full"></div>
+</div>
+<!-- Main Canvas (Market Place) -->
+<main class="flex-grow pt-24 pb-32 px-4 md:px-8 max-w-4xl mx-auto w-full flex flex-col gap-6">
+<!-- Wallet / Current Gold Indicator -->
+<section class="w-full flex justify-center">
+<div class="bg-surface-container-highest rounded-full px-6 py-3 flex items-center gap-4 tactile-shadow relative overflow-hidden group cursor-pointer hover:scale-[1.02] active:scale-[0.98] transition-transform duration-300">
+<!-- Decorative subtle glow -->
+<div class="absolute inset-0 bg-gradient-to-r from-primary-fixed/0 via-primary-fixed/10 to-primary-fixed/0 opacity-0 group-hover:opacity-100 transition-opacity duration-500"></div>
+<div class="flex flex-col">
+<span class="text-xs font-semibold text-on-surface-variant uppercase tracking-wider">Mevcut Altın</span>
+<span class="text-2xl font-black text-primary-dim tracking-tight">12,450</span>
+</div>
+<div class="bg-primary-container text-on-primary-container rounded-full w-12 h-12 flex items-center justify-center shadow-[0px_4px_12px_rgba(255,138,0,0.3)]">
+<span class="material-symbols-outlined text-3xl" style="font-variation-settings: 'FILL' 1;">monetization_on</span>
+</div>
+</div>
+</section>
+<div class="px-2">
+<h2 class="text-[1.375rem] font-bold text-on-surface tracking-tight mb-1">Joker Kartları</h2>
+<p class="text-sm text-on-surface-variant leading-relaxed">Oyunda sıkıştığında sana yardımcı olacak güçlendirmeler.</p>
+</div>
+<!-- Joker Cards Bento Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<!-- Joker Card 1 -->
+<article class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-4 tactile-shadow hover:-translate-y-1 transition-transform duration-300">
+<div class="flex gap-4 items-start">
+<!-- Animated Icon Placeholder Area -->
+<div class="w-16 h-16 rounded-2xl bg-secondary-container flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
+<span class="material-symbols-outlined text-on-secondary-container text-3xl z-10" style="font-variation-settings: 'FILL' 1;">lightbulb</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface tracking-tight mb-1">İpucu</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Tahtada bulmakta zorlandığın bir kelimenin rastgele bir harfini açar. Tıkanıklığı gidermek için birebir.</p>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">toll</span>
+<span class="font-bold text-primary-dim text-sm">50</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-semibold px-5 py-2 rounded-full text-sm hover:scale-95 active:scale-90 transition-all duration-200 primary-glow flex items-center gap-2">
+                        Satın Al
+                    </button>
+</div>
+</article>
+<!-- Joker Card 2 -->
+<article class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-4 tactile-shadow hover:-translate-y-1 transition-transform duration-300">
+<div class="flex gap-4 items-start">
+<div class="w-16 h-16 rounded-2xl bg-[#cce8ff] flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
+<span class="material-symbols-outlined text-[#004a77] text-3xl z-10" style="font-variation-settings: 'FILL' 1;">shuffle</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface tracking-tight mb-1">Karıştır</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Mevcut tahtadaki tüm harflerin yerlerini yeniden düzenler. Yeni bir bakış açısı kazan.</p>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">toll</span>
+<span class="font-bold text-primary-dim text-sm">30</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-semibold px-5 py-2 rounded-full text-sm hover:scale-95 active:scale-90 transition-all duration-200 primary-glow flex items-center gap-2">
+                        Satın Al
+                    </button>
+</div>
+</article>
+<!-- Joker Card 3 -->
+<article class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-4 tactile-shadow hover:-translate-y-1 transition-transform duration-300">
+<div class="flex gap-4 items-start">
+<div class="w-16 h-16 rounded-2xl bg-[#ffdad6] flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
+<span class="material-symbols-outlined text-[#93000a] text-3xl z-10" style="font-variation-settings: 'FILL' 1;">timer</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface tracking-tight mb-1">Ek Süre</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Zamana karşı yarışırken sana hayati önem taşıyan ekstra 15 saniye kazandırır.</p>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">toll</span>
+<span class="font-bold text-primary-dim text-sm">100</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-semibold px-5 py-2 rounded-full text-sm hover:scale-95 active:scale-90 transition-all duration-200 primary-glow flex items-center gap-2">
+                        Satın Al
+                    </button>
+</div>
+</article>
+<!-- Joker Card 4 -->
+<article class="bg-surface-container-low rounded-xl p-5 flex flex-col gap-4 tactile-shadow hover:-translate-y-1 transition-transform duration-300">
+<div class="flex gap-4 items-start">
+<div class="w-16 h-16 rounded-2xl bg-[#e0e3e3] flex items-center justify-center flex-shrink-0 relative overflow-hidden">
+<div class="absolute inset-0 bg-gradient-to-br from-white/40 to-transparent"></div>
+<span class="material-symbols-outlined text-[#3f484a] text-3xl z-10" style="font-variation-settings: 'FILL' 1;">magic_button</span>
+</div>
+<div>
+<h3 class="text-lg font-bold text-on-surface tracking-tight mb-1">Sihirli Dokunuş</h3>
+<p class="text-xs text-on-surface-variant leading-relaxed">Tahtadaki en uzun kelimeyi anında bulur ve senin için işaretler. Sadece kritik anlarda kullan!</p>
+</div>
+</div>
+<div class="mt-auto pt-2 flex items-center justify-between">
+<div class="flex items-center gap-1.5 bg-surface-container px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-primary text-sm" style="font-variation-settings: 'FILL' 1;">toll</span>
+<span class="font-bold text-primary-dim text-sm">250</span>
+</div>
+<button class="bg-primary-container text-on-primary-container font-semibold px-5 py-2 rounded-full text-sm hover:scale-95 active:scale-90 transition-all duration-200 primary-glow flex items-center gap-2">
+                        Satın Al
+                    </button>
+</div>
+</article>
+</div>
+</main>
+<!-- BottomNavBar JSON Component -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-[#fff5ed]/80 backdrop-blur-xl rounded-t-[3rem] shadow-[0px_-8px_24px_rgba(107,30,243,0.06)] md:hidden">
+<button class="flex flex-col items-center justify-center text-[#462800] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">sports_esports</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold mt-1">Oyna</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#462800] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">leaderboard</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold mt-1">Skor</span>
+</button>
+<!-- ACTIVE TAB: Mağaza -->
+<button class="flex flex-col items-center justify-center bg-[#ff8a00] text-[#442100] rounded-full px-5 py-2 scale-110 shadow-[0px_4px_12px_rgba(255,138,0,0.3)] active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">local_mall</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold mt-1">Mağaza</span>
+</button>
+<button class="flex flex-col items-center justify-center text-[#462800] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150">
+<span class="material-symbols-outlined">settings</span>
+<span class="font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold mt-1">Ayarlar</span>
+</button>
+</nav>
+</body></html>

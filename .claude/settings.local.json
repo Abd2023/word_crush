@@ -1,0 +1,32 @@
+{
+  "permissions": {
+    "allow": [
+      "WebSearch",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:raw.githubusercontent.com)",
+      "WebFetch(domain:pypi.org)",
+      "Bash(grep -cE '^\\(elma|kelime|soru|adana|dana|ana|ada|sari|ari|masal|masa|asa|sal\\)$' C:/fun_project/yazlab_2/dictionary_builder/inputs/frequency_top.txt)",
+      "Bash(grep -E '^\\(adana|dana|ana|ada|sari|masal|asa|sal|kelime|masa|ari|elma|soru\\)$' C:/fun_project/yazlab_2/dictionary_builder/inputs/frequency_top.txt)",
+      "Bash(zcat C:/fun_project/yazlab_2/word_crush/assets/dictionary/turkish_words.txt.gz)",
+      "Bash(grep -cE '^\\(elma|kelime|soru|adana|dana|ana|ada|sari|ari|masal|masa|asa|sal\\)$')",
+      "Bash(java -version)",
+      "Bash(mvn -version)",
+      "Bash(where curl *)",
+      "Read(//c/Program Files/**)",
+      "Read(//c/ProgramData/chocolatey/**)",
+      "Bash(where.exe javac *)",
+      "Read(//c//**)",
+      "WebFetch(domain:repo1.maven.org)",
+      "Bash(\"C:/Program Files/Android/Android Studio/jbr/bin/java.exe\" -version)",
+      "Bash(\"C:/Program Files/Android/Android Studio/jbr/bin/javac.exe\" -version)",
+      "Bash(curl -fsSL -o zemberek-morphology-0.17.1.jar \"https://raw.githubusercontent.com/ahmetaa/maven-repo/master/zemberek-nlp/zemberek-morphology/0.17.1/zemberek-morphology-0.17.1.jar\")",
+      "Bash(curl -fsSL -o zemberek-core-0.17.1.jar \"https://raw.githubusercontent.com/ahmetaa/maven-repo/master/zemberek-nlp/zemberek-core/0.17.1/zemberek-core-0.17.1.jar\")",
+      "Bash(curl -fsSL -o zemberek-tokenization-0.17.1.jar \"https://raw.githubusercontent.com/ahmetaa/maven-repo/master/zemberek-nlp/zemberek-tokenization/0.17.1/zemberek-tokenization-0.17.1.jar\")",
+      "Bash(curl -fsSL -o zemberek-lm-0.17.1.jar \"https://raw.githubusercontent.com/ahmetaa/maven-repo/master/zemberek-nlp/zemberek-lm/0.17.1/zemberek-lm-0.17.1.jar\")",
+      "Bash(curl -fsSL -o caffeine-2.6.2.jar \"https://repo1.maven.org/maven2/com/github/ben-manes/caffeine/caffeine/2.6.2/caffeine-2.6.2.jar\")",
+      "Bash(curl -fsSL -o guava-27.0.1-jre.jar \"https://repo1.maven.org/maven2/com/google/guava/guava/27.0.1-jre/guava-27.0.1-jre.jar\")",
+      "Bash(curl -fsSL -o failureaccess-1.0.1.jar \"https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar\")",
+      "Bash(python -c ' *)"
+    ]
+  }
+}

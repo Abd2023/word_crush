@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+
+<html class="light" lang="tr"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Kelime Ezme - Oyun Ekranı</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800;900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "inverse-on-surface": "#c39461",
+                        "outline": "#996e3f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#b02500",
+                        "on-error": "#ffefec",
+                        "surface-container-low": "#ffeedf",
+                        "on-tertiary-fixed": "#003840",
+                        "primary": "#8d4a00",
+                        "outline-variant": "#d5a470",
+                        "surface-variant": "#ffd5ac",
+                        "secondary-dim": "#5f00e2",
+                        "primary-dim": "#7c4000",
+                        "on-secondary": "#f7f0ff",
+                        "secondary-fixed-dim": "#cdb9ff",
+                        "surface-bright": "#fff5ed",
+                        "on-secondary-fixed": "#3f009c",
+                        "error-dim": "#b92902",
+                        "surface-dim": "#ffcb94",
+                        "surface-container-highest": "#ffd5ac",
+                        "on-secondary-container": "#5500cd",
+                        "on-primary-container": "#442100",
+                        "on-surface": "#462800",
+                        "primary-fixed-dim": "#eb7f00",
+                        "on-surface-variant": "#7a5427",
+                        "tertiary-fixed": "#00e3fd",
+                        "secondary-container": "#d9caff",
+                        "on-primary-fixed": "#180800",
+                        "on-error-container": "#520c00",
+                        "on-background": "#462800",
+                        "background": "#fff5ed",
+                        "surface-container": "#ffe3ca",
+                        "tertiary-container": "#00e3fd",
+                        "primary-fixed": "#ff8a00",
+                        "secondary": "#6b1ef3",
+                        "surface": "#fff5ed",
+                        "tertiary": "#006571",
+                        "tertiary-dim": "#005863",
+                        "surface-tint": "#8d4a00",
+                        "inverse-surface": "#190b00",
+                        "on-tertiary-fixed-variant": "#005762",
+                        "inverse-primary": "#ff8a00",
+                        "on-tertiary": "#d8f8ff",
+                        "primary-container": "#ff8a00",
+                        "on-tertiary-container": "#004d57",
+                        "secondary-fixed": "#d9caff",
+                        "on-secondary-fixed-variant": "#6000e5",
+                        "on-primary-fixed-variant": "#512800",
+                        "tertiary-fixed-dim": "#00d4ec",
+                        "on-primary": "#fff0e7",
+                        "surface-container-high": "#ffdcbb",
+                        "error-container": "#f95630"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "1rem",
+                        "lg": "2rem",
+                        "xl": "3rem",
+                        "full": "9999px"
+                    },
+                    "fontFamily": {
+                        "headline": ["Plus Jakarta Sans", "sans-serif"],
+                        "body": ["Plus Jakarta Sans", "sans-serif"],
+                        "label": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+<style>
+        body { font-family: 'Plus Jakarta Sans', sans-serif; }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen flex flex-col pb-24 md:pb-0">
+<!-- TopAppBar -->
+<header class="bg-[#fff5ed] dark:bg-[#1a1108] font-['Plus_Jakarta_Sans'] font-bold text-[1.75rem] tracking-tight docked full-width top-0 shadow-[0px_8px_24px_rgba(141,74,0,0.06)] flex justify-between items-center w-full px-6 py-4 relative z-40">
+<button class="text-[#ff8a00] dark:text-[#ffb36e] hover:scale-95 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-['Plus_Jakarta_Sans'] font-black text-[#ff8a00] italic">Kelime Ezme</h1>
+<button class="text-[#ff8a00] dark:text-[#ffb36e] hover:scale-95 transition-transform active:scale-90 duration-200">
+<span class="material-symbols-outlined" data-icon="account_circle">account_circle</span>
+</button>
+<div class="bg-[#ffeedf] h-[1px] w-full absolute bottom-0 left-0 hidden"></div>
+</header>
+<main class="flex-grow flex flex-col items-center p-4 gap-6 max-w-3xl mx-auto w-full">
+<!-- HUD / Stats Area -->
+<section class="w-full flex justify-between gap-4">
+<div class="flex-1 bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center relative overflow-hidden">
+<span class="text-on-surface-variant text-sm font-semibold mb-1">Puan</span>
+<span class="text-primary text-2xl font-black">12,450</span>
+<span class="material-symbols-outlined absolute -bottom-4 -right-4 text-surface-variant opacity-20 text-6xl" data-icon="star">star</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center relative overflow-hidden">
+<span class="text-on-surface-variant text-sm font-semibold mb-1">Hamle</span>
+<span class="text-secondary text-3xl font-black">14</span>
+<span class="material-symbols-outlined absolute -bottom-4 -left-4 text-surface-variant opacity-20 text-6xl" data-icon="timelapse">timelapse</span>
+</div>
+<div class="flex-1 bg-surface-container-low rounded-lg p-4 flex flex-col items-center justify-center relative overflow-hidden">
+<span class="text-on-surface-variant text-sm font-semibold mb-1 text-center leading-tight">Bulunacak<br/>Kelime</span>
+<span class="text-tertiary text-2xl font-black">8</span>
+<span class="material-symbols-outlined absolute top-2 right-2 text-surface-variant opacity-20 text-4xl" data-icon="search">search</span>
+</div>
+</section>
+<!-- Game Board Container -->
+<section class="bg-surface-dim rounded-[2.5rem] p-3 w-full aspect-square max-w-[400px] shadow-[0px_12px_32px_rgba(107,30,243,0.08)]">
+<div class="grid grid-cols-8 grid-rows-8 gap-[6px] h-full w-full">
+<!-- Row 1 -->
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">A</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">L</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-primary-container rounded-md flex items-center justify-center relative shadow-[0px_8px_24px_rgba(255,138,0,0.2)] scale-105 z-10">
+<span class="text-on-primary-container font-black text-xl">M</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-primary-container opacity-80">3</span>
+</div>
+<div class="bg-primary-container rounded-md flex items-center justify-center relative shadow-[0px_8px_24px_rgba(255,138,0,0.2)] scale-105 z-10">
+<span class="text-on-primary-container font-black text-xl">A</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-primary-container opacity-80">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">T</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">I</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">2</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">K</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">Ş</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">4</span>
+</div>
+<!-- Row 2 -->
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">E</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">R</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">G</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">3</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">İ</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">Ç</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">4</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">E</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">K</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">1</span>
+</div>
+<div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+<span class="text-on-surface font-bold text-lg">Ü</span><span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">3</span>
+</div>
+<!-- Generating remaining rows with a mix of letters to simulate an ongoing game -->
+<!-- Simulated rows for visual completeness -->
+<script>
+                    const boardLetters = [
+                        ['P', '2', 'O', '2', 'L', '1', 'A', '1', 'Y', '3', 'I', '2', 'N', '1', 'Ö', '5'],
+                        ['B', '2', 'A', '1', 'S', '2', 'I', '2', 'T', '1', 'M', '3', 'E', '1', 'Z', '4'],
+                        ['K', '1', 'U', '2', 'R', '1', 'A', '1', 'L', '1', 'G', '3', 'İ', '1', 'H', '4'],
+                        ['C', '4', 'E', '1', 'V', '4', 'A', '1', 'P', '2', 'S', '2', 'I', '2', 'Z', '4'],
+                        ['D', '3', 'O', '2', 'Ğ', '5', 'R', '1', 'U', '2', 'K', '1', 'A', '1', 'Y', '3'],
+                        ['F', '5', 'A', '1', 'R', '1', 'K', '1', 'L', '1', 'I', '2', 'B', '2', 'U', '2']
+                    ];
+                    
+                    document.write(boardLetters.map(row => 
+                        row.reduce((acc, curr, i) => {
+                            if (i % 2 === 0) {
+                                return acc + `
+                                <div class="bg-surface-container-highest rounded-md flex items-center justify-center relative shadow-[0px_4px_12px_rgba(141,74,0,0.04)]">
+                                    <span class="text-on-surface font-bold text-lg">${curr}</span>
+                                    <span class="absolute bottom-0.5 right-1 text-[8px] text-on-surface-variant">${row[i+1]}</span>
+                                </div>`;
+                            }
+                            return acc;
+                        }, '')
+                    ).join(''));
+                </script>
+</div>
+</section>
+<!-- Current Word Display -->
+<div class="h-12 w-full max-w-[400px] flex items-center justify-center bg-surface-container-low rounded-full px-6 shadow-sm border border-outline-variant/15">
+<span class="font-headline font-bold text-2xl tracking-widest text-primary">ELMA</span>
+</div>
+<!-- Jokers / Power-ups -->
+<section class="w-full max-w-[400px] grid grid-cols-3 gap-4 mt-2">
+<!-- Joker 1 -->
+<button class="bg-surface-container-highest rounded-xl p-3 flex flex-col items-center justify-center gap-2 hover:scale-95 active:scale-90 transition-all duration-200 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-secondary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-secondary text-3xl" data-icon="phishing">phishing</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest rounded-full px-2 py-0.5">
+<span class="material-symbols-outlined text-primary text-[12px] font-bold" data-icon="monetization_on">monetization_on</span>
+<span class="text-xs font-bold text-on-surface">50</span>
+</div>
+</button>
+<!-- Joker 2 -->
+<button class="bg-surface-container-highest rounded-xl p-3 flex flex-col items-center justify-center gap-2 hover:scale-95 active:scale-90 transition-all duration-200 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-primary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-primary text-3xl" data-icon="cyclone">cyclone</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest rounded-full px-2 py-0.5">
+<span class="material-symbols-outlined text-primary text-[12px] font-bold" data-icon="monetization_on">monetization_on</span>
+<span class="text-xs font-bold text-on-surface">120</span>
+</div>
+</button>
+<!-- Joker 3 -->
+<button class="bg-surface-container-highest rounded-xl p-3 flex flex-col items-center justify-center gap-2 hover:scale-95 active:scale-90 transition-all duration-200 relative overflow-hidden group">
+<div class="absolute inset-0 bg-gradient-to-b from-transparent to-tertiary/5 opacity-0 group-hover:opacity-100 transition-opacity"></div>
+<span class="material-symbols-outlined text-tertiary text-3xl" data-icon="lightbulb">lightbulb</span>
+<div class="flex items-center gap-1 bg-surface-container-lowest rounded-full px-2 py-0.5">
+<span class="material-symbols-outlined text-primary text-[12px] font-bold" data-icon="monetization_on">monetization_on</span>
+<span class="text-xs font-bold text-on-surface">80</span>
+</div>
+</button>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="bg-[#fff5ed]/80 dark:bg-[#1a1108]/80 backdrop-blur-xl font-['Plus_Jakarta_Sans'] text-[0.75rem] font-semibold docked full-width bottom-0 rounded-t-[3rem] shadow-[0px_-8px_24px_rgba(107,30,243,0.06)] fixed left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 md:hidden">
+<a class="flex flex-col items-center justify-center bg-[#ff8a00] text-[#442100] rounded-full px-5 py-2 scale-110 shadow-[0px_4px_12px_rgba(255,138,0,0.3)] hover:opacity-100 active:scale-95 transition-all duration-150 bounce" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="sports_esports" data-weight="fill" style="font-variation-settings: 'FILL' 1;">sports_esports</span>
+<span>Oyna</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="leaderboard">leaderboard</span>
+<span>Skor</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="local_mall">local_mall</span>
+<span>Mağaza</span>
+</a>
+<a class="flex flex-col items-center justify-center text-[#462800] dark:text-[#ffd5ac] opacity-70 hover:opacity-100 active:scale-95 transition-all duration-150 bounce" href="#">
+<span class="material-symbols-outlined mb-1" data-icon="settings">settings</span>
+<span>Ayarlar</span>
+</a>
+</nav>
+</body></html>
