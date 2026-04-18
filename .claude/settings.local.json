@@ -26,7 +26,11 @@
       "Bash(curl -fsSL -o caffeine-2.6.2.jar \"https://repo1.maven.org/maven2/com/github/ben-manes/caffeine/caffeine/2.6.2/caffeine-2.6.2.jar\")",
       "Bash(curl -fsSL -o guava-27.0.1-jre.jar \"https://repo1.maven.org/maven2/com/google/guava/guava/27.0.1-jre/guava-27.0.1-jre.jar\")",
       "Bash(curl -fsSL -o failureaccess-1.0.1.jar \"https://repo1.maven.org/maven2/com/google/guava/failureaccess/1.0.1/failureaccess-1.0.1.jar\")",
-      "Bash(python -c ' *)"
+      "Bash(python -c ' *)",
+      "Bash(where.exe flutter *)",
+      "Bash(\"C:/src/flutter/bin/flutter.bat\" --version)",
+      "Bash(\"C:/src/flutter/bin/flutter.bat\" analyze *)",
+      "Bash(\"C:/src/flutter/bin/flutter.bat\" test *)"
     ]
   }
 }
