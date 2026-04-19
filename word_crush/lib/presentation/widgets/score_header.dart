@@ -18,10 +18,7 @@ class ScoreHeader extends ConsumerWidget {
         const SizedBox(width: 8),
         _buildHudItem(context, 'Hamle', '${state.movesLeft}', Icons.timelapse, Theme.of(context).colorScheme.secondary),
         const SizedBox(width: 8),
-        GestureDetector(
-          onTap: () => _showWordsDialog(context, ref, state),
-          child: _buildHudItem(context, 'Bulunacak', '${state.availableWordCount}', Icons.search, Theme.of(context).colorScheme.tertiary),
-        ),
+        _buildHudItem(context, 'Bulunacak', '${state.availableWordCount}', Icons.search, Theme.of(context).colorScheme.tertiary, onTap: () => _showWordsDialog(context, ref, state)),
       ],
     );
   }
@@ -67,11 +64,13 @@ class ScoreHeader extends ConsumerWidget {
     );
   }
 
-  Widget _buildHudItem(BuildContext context, String label, String value, IconData icon, Color color) {
+  Widget _buildHudItem(BuildContext context, String label, String value, IconData icon, Color color, {VoidCallback? onTap}) {
     return Expanded(
-      child: Container(
-        padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
-        decoration: BoxDecoration(
+      child: GestureDetector(
+        onTap: onTap,
+        child: Container(
+          padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 8),
+          decoration: BoxDecoration(
           color: Theme.of(context).colorScheme.surfaceContainerHighest,
           borderRadius: BorderRadius.circular(16),
         ),
@@ -93,6 +92,7 @@ class ScoreHeader extends ConsumerWidget {
             ),
           ],
         ),
+      ),
       ),
     );
   }
