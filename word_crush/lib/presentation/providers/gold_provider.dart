@@ -2,7 +2,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/data/repositories/gold_repository.dart';
 import 'user_provider.dart';
 
+import 'package:word_crush/presentation/providers/username_provider.dart';
+
 final goldRepositoryProvider = Provider<GoldRepository>((ref) {
+  ref.watch(usernameProvider);
   return GoldRepository(
     ref.watch(sharedPreferencesProvider),
     ref.watch(userRepositoryProvider),

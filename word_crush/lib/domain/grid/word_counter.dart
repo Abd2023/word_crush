@@ -3,7 +3,7 @@ import 'package:word_crush/domain/models/position.dart';
 import 'package:word_crush/domain/models/word_match.dart';
 
 class WordCounter {
-  static int count(List<WordMatch> matches) {
+  static List<WordMatch> getIndependentSet(List<WordMatch> matches) {
     if (matches.isEmpty) return 0;
 
     final List<Set<Position>> pathSets = matches.map((m) => m.path.toSet()).toList();
@@ -20,7 +20,7 @@ class WordCounter {
       }
     }
 
-    int independentSetSize = 0;
+    final List<WordMatch> independentSet = [];
     final Set<int> remainingVertices = HashSet<int>.from(Iterable.generate(n));
 
     while (remainingVertices.isNotEmpty) {
@@ -47,7 +47,7 @@ class WordCounter {
         }
       }
 
-      independentSetSize++;
+      independentSet.add(matches[bestVertex]);
 
       final neighborsToRemove = graph[bestVertex]
           .where((neighbor) => remainingVertices.contains(neighbor))
@@ -59,6 +59,10 @@ class WordCounter {
       }
     }
 
-    return independentSetSize;
+    return independentSet;
+  }
+
+  static int count(List<WordMatch> matches) {
+    return getIndependentSet(matches).length;
   }
 }

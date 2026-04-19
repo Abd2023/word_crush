@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/presentation/providers/game_provider.dart';
 import 'package:word_crush/domain/grid/word_scanner.dart';
+import 'package:word_crush/domain/grid/word_counter.dart';
 import 'package:word_crush/presentation/providers/trie_provider.dart';
 
 class ScoreHeader extends ConsumerWidget {
@@ -26,12 +27,9 @@ class ScoreHeader extends ConsumerWidget {
   void _showWordsDialog(BuildContext context, WidgetRef ref, GameState state) {
     final trie = ref.read(trieProvider).value;
     if (trie == null) return;
-    final words = WordScanner(trie)
-        .scan(state.grid)
-        .map((m) => m.word)
-        .toSet()
-        .toList()
-      ..sort();
+    final allMatches = WordScanner(trie).scan(state.grid);
+    final independentMatches = WordCounter.getIndependentSet(allMatches);
+    final words = independentMatches.map((m) => m.word).toList()..sort();
 
     if (words.isEmpty) {
       ScaffoldMessenger.of(context).showSnackBar(
