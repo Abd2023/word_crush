@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/presentation/providers/user_provider.dart';
+import 'package:word_crush/presentation/providers/username_provider.dart';
 
 class UsernameScreen extends ConsumerStatefulWidget {
   const UsernameScreen({super.key});
@@ -16,6 +17,7 @@ class _UsernameScreenState extends ConsumerState<UsernameScreen> {
     final name = _controller.text.trim();
     if (name.isNotEmpty) {
       await ref.read(userRepositoryProvider).setUsername(name);
+      ref.read(usernameProvider.notifier).updateUsername(name);
       if (mounted) {
         if (Navigator.canPop(context)) {
           Navigator.pop(context);

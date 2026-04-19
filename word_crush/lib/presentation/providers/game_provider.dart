@@ -19,6 +19,7 @@ import 'package:word_crush/data/models/game_record.dart';
 import 'package:word_crush/core/locale/turkish_locale.dart';
 import 'package:word_crush/domain/powers/joker_resolver.dart';
 import 'package:word_crush/presentation/providers/user_provider.dart';
+import 'package:word_crush/presentation/providers/gold_provider.dart';
 
 class GameState {
   final Grid grid;
@@ -32,6 +33,8 @@ class GameState {
   final DateTime startedAt;
   final GamePhase phase;
   final bool isProcessing;
+  final JokerType? pendingJoker;
+  final List<Position> jokerTargets;
 
   const GameState({
     required this.grid,
@@ -45,6 +48,8 @@ class GameState {
     required this.startedAt,
     this.phase = GamePhase.waitingForInput,
     this.isProcessing = false,
+    this.pendingJoker,
+    this.jokerTargets = const [],
   });
 
   GameState copyWith({
@@ -59,6 +64,9 @@ class GameState {
     DateTime? startedAt,
     GamePhase? phase,
     bool? isProcessing,
+    JokerType? pendingJoker,
+    bool clearPendingJoker = false,
+    List<Position>? jokerTargets,
   }) {
     return GameState(
       grid: grid ?? this.grid,
@@ -72,6 +80,8 @@ class GameState {
       startedAt: startedAt ?? this.startedAt,
       phase: phase ?? this.phase,
       isProcessing: isProcessing ?? this.isProcessing,
+      pendingJoker: clearPendingJoker ? null : (pendingJoker ?? this.pendingJoker),
+      jokerTargets: jokerTargets ?? this.jokerTargets,
     );
   }
 }
@@ -241,10 +251,61 @@ class GameNotifier extends Notifier<GameState?> {
     ref.read(gameHistoryRepositoryProvider).add(rec);
   }
 
-  Future<void> useJoker(JokerType type, {Position? targetA, Position? targetB}) async {
+  Future<void> useJoker(JokerType type) async {
     if (state == null || state!.isProcessing || state!.phase == GamePhase.gameOver) return;
     
-    state = state!.copyWith(isProcessing: true, phase: GamePhase.processingMatches);
+    if (state!.phase == GamePhase.selectingJokerTarget) {
+       if (state!.pendingJoker == type) {
+          state = state!.copyWith(phase: GamePhase.waitingForInput, clearPendingJoker: true, jokerTargets: []);
+       } else {
+          state = state!.copyWith(pendingJoker: type, jokerTargets: []);
+       }
+       return;
+    }
+
+    if (type == JokerType.lolipop || type == JokerType.tekerlek || type == JokerType.serbestDegistirme) {
+      state = state!.copyWith(
+        phase: GamePhase.selectingJokerTarget,
+        pendingJoker: type,
+        jokerTargets: [],
+      );
+      return;
+    }
+
+    await _applyJokerAndProcess(type);
+  }
+
+  Future<void> onJokerTargetSelected(Position pos) async {
+    if (state == null || state!.phase != GamePhase.selectingJokerTarget || state!.pendingJoker == null) return;
+    
+    final joker = state!.pendingJoker!;
+    
+    if (joker == JokerType.serbestDegistirme) {
+      if (state!.jokerTargets.isEmpty) {
+         state = state!.copyWith(jokerTargets: [pos]);
+      } else {
+         final first = state!.jokerTargets.first;
+         if (first.neighbors8(state!.grid.rows, state!.grid.cols).contains(pos)) {
+            await _applyJokerAndProcess(joker, targetA: first, targetB: pos);
+         } else {
+            state = state!.copyWith(jokerTargets: [pos]);
+         }
+      }
+    } else {
+       await _applyJokerAndProcess(joker, targetA: pos);
+    }
+  }
+
+  Future<void> _applyJokerAndProcess(JokerType type, {Position? targetA, Position? targetB}) async {
+    final goldRepo = ref.read(goldRepositoryProvider);
+    await goldRepo.spendJoker(type.name);
+
+    state = state!.copyWith(
+      isProcessing: true, 
+      phase: GamePhase.processingMatches, 
+      clearPendingJoker: true, 
+      jokerTargets: []
+    );
     
     final res = JokerResolver.apply(state!.grid, type, targetA: targetA, targetB: targetB);
     

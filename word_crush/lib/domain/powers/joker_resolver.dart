@@ -63,8 +63,29 @@ class JokerResolver {
         affected = targets;
         break;
       case JokerType.balik:
+        List<Position> filled = [];
+        for (final p in result.allPositions()) {
+           if (result.at(p) != null) filled.add(p);
+        }
+        filled.shuffle();
+        final targets = filled.take(3).toList();
+        final changes = <Position, Tile?>{};
+        for (final p in targets) { changes[p] = null; }
+        result = result.copyWith(changes: changes);
+        affected = targets;
+        break;
       case JokerType.tekerlek:
-        // Passives or external hints
+        if (targetA != null) {
+           final r = targetA.row;
+           final c = targetA.col;
+           final targets = <Position>[];
+           for (int i=0; i<result.rows; i++) targets.add(Position(i, c));
+           for (int i=0; i<result.cols; i++) targets.add(Position(r, i));
+           final changes = <Position, Tile?>{};
+           for (final p in targets) { changes[p] = null; }
+           result = result.copyWith(changes: changes);
+           affected = targets;
+        }
         break;
     }
     

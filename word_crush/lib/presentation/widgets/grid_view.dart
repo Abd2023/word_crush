@@ -5,6 +5,7 @@ import 'package:word_crush/presentation/providers/game_provider.dart';
 import 'package:word_crush/presentation/providers/trie_provider.dart';
 import 'package:word_crush/presentation/widgets/tile_widget.dart';
 import 'package:word_crush/presentation/widgets/selection_overlay.dart';
+import 'package:word_crush/domain/fsm/game_phase.dart';
 
 class GameGridView extends ConsumerStatefulWidget {
   const GameGridView({super.key});
@@ -57,13 +58,18 @@ class _GameGridViewState extends ConsumerState<GameGridView> {
      final state = ref.read(gameProvider);
      if (state == null) return;
      
-     _lastPointerPos = details.localPosition;
-     _velocity = Offset.zero;
-     
      final pos = _hitTest(details.localPosition, cellSize, state.grid.rows, state.grid.cols, '');
      if (pos != null) {
+       if (state.phase == GamePhase.selectingJokerTarget) {
+         if (state.grid.at(pos) != null) {
+            ref.read(gameProvider.notifier).onJokerTargetSelected(pos);
+         }
+         return;
+       }
        ref.read(gameProvider.notifier).onTileTouchStart(pos);
      }
+     _lastPointerPos = details.localPosition;
+     _velocity = Offset.zero;
   }
   
   void _onPanUpdate(DragUpdateDetails details, double cellSize) {
@@ -158,7 +164,22 @@ class _GameGridViewState extends ConsumerState<GameGridView> {
             child: Stack(
               children: [
                 ...tiles,
-                LineSelectionOverlay(selection: state.currentSelection, cellSize: cellSize),
+                if (state.phase == GamePhase.waitingForInput || state.phase == GamePhase.animatingSwipe || state.phase == GamePhase.processingMatches)
+                  LineSelectionOverlay(selection: state.currentSelection, cellSize: cellSize),
+                if (state.phase == GamePhase.selectingJokerTarget && state.jokerTargets.isNotEmpty)
+                  Positioned(
+                    left: state.jokerTargets.first.col * cellSize,
+                    top: state.jokerTargets.first.row * cellSize,
+                    width: cellSize,
+                    height: cellSize,
+                    child: Container(
+                      decoration: BoxDecoration(
+                        border: Border.all(color: Colors.white, width: 4),
+                        borderRadius: BorderRadius.circular(12),
+                        boxShadow: const [BoxShadow(color: Colors.white54, blurRadius: 10)],
+                      ),
+                    ),
+                  ),
               ],
             ),
           ),

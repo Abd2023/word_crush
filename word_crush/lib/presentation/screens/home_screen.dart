@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:word_crush/presentation/providers/user_provider.dart';
+import 'package:word_crush/presentation/providers/username_provider.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final username = ref.watch(userRepositoryProvider).getUsername() ?? 'Oyuncu';
+    final username = ref.watch(usernameProvider);
 
     return Scaffold(
       body: SafeArea(
