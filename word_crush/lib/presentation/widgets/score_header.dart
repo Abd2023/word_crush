@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/presentation/providers/game_provider.dart';
+import 'package:word_crush/domain/grid/word_scanner.dart';
+import 'package:word_crush/presentation/providers/trie_provider.dart';
 
 class ScoreHeader extends ConsumerWidget {
   const ScoreHeader({super.key});
@@ -16,8 +18,52 @@ class ScoreHeader extends ConsumerWidget {
         const SizedBox(width: 8),
         _buildHudItem(context, 'Hamle', '${state.movesLeft}', Icons.timelapse, Theme.of(context).colorScheme.secondary),
         const SizedBox(width: 8),
-        _buildHudItem(context, 'Bulunacak', '${state.availableWordCount}', Icons.search, Theme.of(context).colorScheme.tertiary),
+        GestureDetector(
+          onTap: () => _showWordsDialog(context, ref, state),
+          child: _buildHudItem(context, 'Bulunacak', '${state.availableWordCount}', Icons.search, Theme.of(context).colorScheme.tertiary),
+        ),
       ],
+    );
+  }
+
+  void _showWordsDialog(BuildContext context, WidgetRef ref, GameState state) {
+    final trie = ref.read(trieProvider).value;
+    if (trie == null) return;
+    final words = WordScanner(trie)
+        .scan(state.grid)
+        .map((m) => m.word)
+        .toSet()
+        .toList()
+      ..sort();
+
+    if (words.isEmpty) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Boardda bulunabilecek kelime yok!')),
+      );
+      return;
+    }
+
+    showDialog(
+      context: context,
+      builder: (ctx) {
+         return AlertDialog(
+            title: const Text('Olası Kelimeler (Hile!)'),
+            content: SizedBox(
+               width: double.maxFinite,
+               child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: words.length,
+                  itemBuilder: (context, index) => ListTile(
+                     title: Text(words[index], style: const TextStyle(fontWeight: FontWeight.bold)),
+                     leading: const Icon(Icons.travel_explore, color: Colors.blueAccent),
+                  ),
+               ),
+            ),
+            actions: [
+               TextButton(onPressed: () => Navigator.pop(ctx), child: const Text('Kapat')),
+            ],
+         );
+      }
     );
   }
 

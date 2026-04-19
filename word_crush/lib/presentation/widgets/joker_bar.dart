@@ -11,13 +11,10 @@ class JokerBar extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final goldRepo = ref.watch(goldRepositoryProvider);
-    final owned = goldRepo.getOwnedJokers();
+    final owned = ref.watch(ownedJokersProvider);
 
     final jokersToShow = jokerCatalog
-        .where((j) => (owned[j.id.name] ?? 0) > 0 ||
-            j.id == JokerType.balik ||
-            j.id == JokerType.tekerlek)
+        .where((j) => (owned[j.id.name] ?? 0) > 0)
         .toList();
 
     if (jokersToShow.isEmpty) return const SizedBox.shrink();

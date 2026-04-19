@@ -258,10 +258,16 @@ class GameNotifier extends Notifier<GameState?> {
        if (state!.pendingJoker == type) {
           state = state!.copyWith(phase: GamePhase.waitingForInput, clearPendingJoker: true, jokerTargets: []);
        } else {
-          state = state!.copyWith(pendingJoker: type, jokerTargets: []);
+          final count = ref.read(ownedJokersProvider)[type.name] ?? 0;
+          if (count > 0) {
+             state = state!.copyWith(pendingJoker: type, jokerTargets: []);
+          }
        }
        return;
     }
+
+    final count = ref.read(ownedJokersProvider)[type.name] ?? 0;
+    if (count <= 0) return;
 
     if (type == JokerType.lolipop || type == JokerType.tekerlek || type == JokerType.serbestDegistirme) {
       state = state!.copyWith(
@@ -297,8 +303,13 @@ class GameNotifier extends Notifier<GameState?> {
   }
 
   Future<void> _applyJokerAndProcess(JokerType type, {Position? targetA, Position? targetB}) async {
-    final goldRepo = ref.read(goldRepositoryProvider);
-    await goldRepo.spendJoker(type.name);
+    final jokerCount = ref.read(ownedJokersProvider)[type.name] ?? 0;
+    if (jokerCount <= 0) {
+       state = state!.copyWith(phase: GamePhase.waitingForInput, clearPendingJoker: true, jokerTargets: []);
+       return;
+    }
+    
+    await ref.read(ownedJokersProvider.notifier).spendJoker(type.name);
 
     state = state!.copyWith(
       isProcessing: true, 
@@ -308,6 +319,12 @@ class GameNotifier extends Notifier<GameState?> {
     );
     
     final res = JokerResolver.apply(state!.grid, type, targetA: targetA, targetB: targetB);
+    
+    if (res.affected.isNotEmpty) {
+       state = state!.copyWith(jokerTargets: res.affected, phase: GamePhase.animatingJoker);
+       await Future.delayed(const Duration(milliseconds: 500));
+       state = state!.copyWith(jokerTargets: []);
+    }
     
     _actionManager.enqueue(const GravityCommand());
     _actionManager.enqueue(const SpawnCommand());

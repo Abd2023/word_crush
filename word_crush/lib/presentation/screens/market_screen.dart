@@ -14,9 +14,8 @@ class MarketScreen extends ConsumerStatefulWidget {
 class _MarketScreenState extends ConsumerState<MarketScreen> {
   @override
   Widget build(BuildContext context) {
-    final goldRepo = ref.watch(goldRepositoryProvider);
-    int gold = goldRepo.getGold();
-    final owned = goldRepo.getOwnedJokers();
+    final gold = ref.watch(goldCountProvider);
+    final owned = ref.watch(ownedJokersProvider);
 
     return Scaffold(
       appBar: AppBar(
@@ -46,14 +45,13 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
              leading: const Icon(Icons.info_outline, color: Colors.blueAccent),
              title: Text(joker.name),
              subtitle: Text('🪙 ${joker.price} ${hasOwned ? "(Sahipsiniz)" : ""}'),
-             trailing: ElevatedButton(
-               onPressed: isDisabled ? null : () async {
-                  await goldRepo.addGold(-joker.price);
-                  await goldRepo.addJoker(joker.id.name, 1);
-                  if (mounted) setState(() {});
-               },
-               child: const Text('Satın Al'),
-             ),
+               trailing: ElevatedButton(
+                 onPressed: isDisabled ? null : () async {
+                    await ref.read(goldCountProvider.notifier).addGold(-joker.price);
+                    await ref.read(ownedJokersProvider.notifier).addJoker(joker.id.name, 1);
+                 },
+                 child: const Text('Satın Al'),
+               ),
           );
         },
       ),

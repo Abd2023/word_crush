@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_animate/flutter_animate.dart';
 import 'package:word_crush/domain/models/position.dart';
 import 'package:word_crush/presentation/providers/game_provider.dart';
 import 'package:word_crush/presentation/providers/trie_provider.dart';
@@ -66,6 +67,7 @@ class _GameGridViewState extends ConsumerState<GameGridView> {
          }
          return;
        }
+       if (state.phase == GamePhase.animatingJoker) return;
        ref.read(gameProvider.notifier).onTileTouchStart(pos);
      }
      _lastPointerPos = details.localPosition;
@@ -180,6 +182,19 @@ class _GameGridViewState extends ConsumerState<GameGridView> {
                       ),
                     ),
                   ),
+                if (state.phase == GamePhase.animatingJoker)
+                  ...state.jokerTargets.map((p) => Positioned(
+                      left: p.col * cellSize,
+                      top: p.row * cellSize,
+                      width: cellSize,
+                      height: cellSize,
+                      child: Center(
+                         child: const Icon(Icons.flash_on, color: Colors.yellowAccent, size: 50)
+                               .animate()
+                               .scale(duration: 400.ms, begin: const Offset(0.5, 0.5), end: const Offset(2.5, 2.5), curve: Curves.easeOutBack)
+                               .fadeOut(duration: 300.ms, delay: 100.ms)
+                      )
+                  )),
               ],
             ),
           ),
