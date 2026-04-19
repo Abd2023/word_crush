@@ -30,7 +30,15 @@
       "Bash(where.exe flutter *)",
       "Bash(\"C:/src/flutter/bin/flutter.bat\" --version)",
       "Bash(\"C:/src/flutter/bin/flutter.bat\" analyze *)",
-      "Bash(\"C:/src/flutter/bin/flutter.bat\" test *)"
+      "Bash(\"C:/src/flutter/bin/flutter.bat\" test *)",
+      "Bash(flutter test *)",
+      "Bash(\"C:/flutter/bin/flutter.bat\" test *)",
+      "Read(//c/flutter/**)",
+      "Read(//c/src/flutter/bin//**)",
+      "Bash(cmd //c \"where flutter\")",
+      "Bash(cmd //c \"dir /s /b C:\\\\flutter\\\\bin\\\\flutter.bat\")",
+      "Bash(cmd //c \"dir /s /b C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/persistence_test.dart\")"
     ]
   }
 }

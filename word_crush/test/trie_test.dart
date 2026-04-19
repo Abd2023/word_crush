@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:word_crush/data/trie/trie.dart';
 import 'package:word_crush/data/trie/trie_loader.dart';
-import 'package:flutter/widgets.dart';
+
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();

@@ -4,6 +4,7 @@ import 'package:hive_flutter/hive_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_crush/presentation/providers/user_provider.dart';
 import 'package:word_crush/presentation/providers/history_provider.dart';
+import 'package:word_crush/app.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,13 +19,7 @@ void main() async {
         historyBoxProvider.overrideWithValue(historyBox),
         sharedPreferencesProvider.overrideWithValue(prefs),
       ],
-      child: const MaterialApp(
-        home: Scaffold(
-          body: Center(
-            child: Text('Word Crush'),
-          ),
-        ),
-      ),
+      child: const WordCrushApp(),
     ),
   );
 }
