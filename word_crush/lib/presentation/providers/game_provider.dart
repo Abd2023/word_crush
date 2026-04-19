@@ -1,7 +1,9 @@
 import 'dart:math';
+import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/domain/models/grid.dart';
 import 'package:word_crush/domain/models/position.dart';
+import 'package:word_crush/domain/models/tile.dart';
 import 'package:word_crush/domain/fsm/game_phase.dart';
 import 'package:word_crush/domain/commands/action_manager.dart' as am;
 import 'package:word_crush/domain/grid/grid_generator.dart';
@@ -177,13 +179,16 @@ class GameNotifier extends Notifier<GameState?> {
       _actionManager.enqueue(const GravityCommand());
       _actionManager.enqueue(const SpawnCommand());
       
-      final newGrid = await _actionManager.run(state!.grid, _GameStateShim(this));
+      Grid newGrid = await _actionManager.run(state!.grid, _GameStateShim(this));
       
       final newFound = List<String>.from(state!.foundWords)..add(upperWord);
       final newLongest = upperWord.length > state!.longestWord.length ? upperWord : state!.longestWord;
-      int newCount = WordCounter.count(WordScanner(trie).scan(newGrid));
       
       int moves = state!.movesLeft - 1;
+      
+      // Resolve available word count — auto-reshuffle if zero
+      final (:count, :resolvedGrid) = await _resolveWordCount(newGrid, trie);
+      newGrid = resolvedGrid;
       
       state = state!.copyWith(
         grid: newGrid,
@@ -192,7 +197,7 @@ class GameNotifier extends Notifier<GameState?> {
         movesLeft: moves,
         foundWords: newFound,
         longestWord: newLongest,
-        availableWordCount: newCount,
+        availableWordCount: count,
         isProcessing: false,
         phase: moves <= 0 ? GamePhase.gameOver : GamePhase.waitingForInput
       );
@@ -242,17 +247,43 @@ class GameNotifier extends Notifier<GameState?> {
     _actionManager.enqueue(const GravityCommand());
     _actionManager.enqueue(const SpawnCommand());
     
-    final newGrid = await _actionManager.run(res.grid, _GameStateShim(this));
+    Grid newGrid = await _actionManager.run(res.grid, _GameStateShim(this));
     
     final trie = ref.read(trieProvider).value!;
-    final newCount = WordCounter.count(WordScanner(trie).scan(newGrid));
+    final (:count, :resolvedGrid) = await _resolveWordCount(newGrid, trie);
+    newGrid = resolvedGrid;
     
     state = state!.copyWith(
       grid: newGrid,
-      availableWordCount: newCount,
+      availableWordCount: count,
       isProcessing: false,
       phase: GamePhase.waitingForInput
     );
+  }
+
+  /// Returns the current available-word count, running a shuffle then a full
+  /// grid regeneration if the count equals zero after settling.
+  Future<({int count, Grid resolvedGrid})> _resolveWordCount(Grid g, dynamic trie) async {
+    int count = WordCounter.count(WordScanner(trie).scan(g));
+    if (count > 0) return (count: count, resolvedGrid: g);
+
+    // Attempt 1: in-place letter shuffle
+    final allPositions = g.allPositions().toList();
+    final tiles = allPositions.map((p) => g.at(p)).toList();
+    tiles.shuffle();
+    final changes = <Position, Tile?>{};
+    for (int i = 0; i < allPositions.length; i++) {
+      changes[allPositions[i]] = tiles[i];
+    }
+    Grid shuffled = g.copyWith(changes: changes);
+    count = WordCounter.count(WordScanner(trie).scan(shuffled));
+    if (count > 0) return (count: count, resolvedGrid: shuffled);
+
+    // Attempt 2: full grid regeneration
+    final gen = GridGenerator(trie, LetterGenerator(Random()));
+    final fresh = gen.generate(g.rows);
+    count = WordCounter.count(WordScanner(trie).scan(fresh));
+    return (count: count, resolvedGrid: fresh);
   }
 }
 
