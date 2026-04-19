@@ -53,6 +53,7 @@ void main() {
     final count = scanner.countWordsBy(grid);
     stopwatch.stop();
 
+    expect(count, greaterThanOrEqualTo(0)); // Fix unused count lint
     expect(stopwatch.elapsedMilliseconds, lessThan(50));
   });
 

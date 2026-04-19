@@ -3,6 +3,7 @@ import 'trie_node.dart';
 
 class Trie {
   final TrieNode root = TrieNode();
+  final List<String> allWords = [];
 
   void insert(String word) {
     if (word.isEmpty) return;
@@ -13,7 +14,10 @@ class Trie {
       current.children.putIfAbsent(char, () => TrieNode());
       current = current.children[char]!;
     }
-    current.isWord = true;
+    if (!current.isWord) {
+      current.isWord = true;
+      allWords.add(upper);
+    }
   }
 
   bool contains(String word) {
