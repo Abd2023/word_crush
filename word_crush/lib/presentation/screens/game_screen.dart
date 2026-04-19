@@ -6,6 +6,7 @@ import 'package:word_crush/presentation/widgets/score_header.dart';
 import 'package:word_crush/presentation/widgets/joker_bar.dart';
 import 'package:word_crush/presentation/widgets/confirm_exit_dialog.dart';
 import 'package:word_crush/presentation/screens/new_game_screen.dart';
+import 'package:word_crush/presentation/providers/audio_provider.dart';
 
 class GameScreen extends ConsumerStatefulWidget {
   const GameScreen({super.key});
@@ -55,6 +56,16 @@ class _GameScreenState extends ConsumerState<GameScreen> {
         appBar: AppBar(
           title: const Text('Oyun Alanı', style: TextStyle(fontStyle: FontStyle.italic, fontWeight: FontWeight.w900)),
           centerTitle: true,
+          actions: [
+            IconButton(
+              icon: Icon(ref.watch(audioProvider).isMuted ? Icons.volume_off : Icons.volume_up),
+              color: Theme.of(context).colorScheme.primary,
+              onPressed: () {
+                ref.read(audioProvider).toggleAllMute();
+                setState(() {});
+              },
+            ),
+          ],
         ),
         body: SafeArea(
           child: state == null 

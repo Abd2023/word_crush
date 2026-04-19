@@ -4,7 +4,7 @@ import 'package:word_crush/domain/models/word_match.dart';
 
 class WordCounter {
   static List<WordMatch> getIndependentSet(List<WordMatch> matches) {
-    if (matches.isEmpty) return 0;
+    if (matches.isEmpty) return [];
 
     final List<Set<Position>> pathSets = matches.map((m) => m.path.toSet()).toList();
     final int n = matches.length;
