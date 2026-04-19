@@ -32,7 +32,7 @@ class ActionManager {
   }
 
   void enqueueInternal(GameCommand cmd) {
-    _q.addLast(cmd);
+    _q.addFirst(cmd);
     logs.add('EnqueuedInternal ${cmd.runtimeType}');
   }
 

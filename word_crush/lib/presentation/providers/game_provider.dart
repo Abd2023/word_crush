@@ -20,6 +20,7 @@ import 'package:word_crush/core/locale/turkish_locale.dart';
 import 'package:word_crush/domain/powers/joker_resolver.dart';
 import 'package:word_crush/presentation/providers/user_provider.dart';
 import 'package:word_crush/presentation/providers/gold_provider.dart';
+import 'package:word_crush/presentation/providers/audio_provider.dart';
 
 class GameState {
   final Grid grid;
@@ -144,6 +145,7 @@ class GameNotifier extends Notifier<GameState?> {
 
   void onTileTouchStart(Position p) {
     if (state == null || state!.isProcessing || state!.phase == GamePhase.gameOver) return;
+    ref.read(audioProvider).playSwipe();
     state = state!.copyWith(
       currentSelection: [p],
       currentWord: state!.grid.at(p)?.letter ?? '',
@@ -158,6 +160,7 @@ class GameNotifier extends Notifier<GameState?> {
     if (!sel.contains(p) && state!.grid.at(p) != null) {
       if (sel.isEmpty || sel.last.neighbors8(state!.grid.rows, state!.grid.cols).contains(p)) {
         sel.add(p);
+        ref.read(audioProvider).playSwipe();
         final word = sel.map((pos) => state!.grid.at(pos)?.letter ?? '').join();
         state = state!.copyWith(
           currentSelection: sel,
@@ -171,6 +174,7 @@ class GameNotifier extends Notifier<GameState?> {
     if (state == null || state!.isProcessing || state!.phase != GamePhase.animatingSwipe) return;
     
     if (state!.currentSelection.length < 3) {
+      ref.read(audioProvider).playError();
       state = state!.copyWith(
         currentSelection: [],
         currentWord: '',
@@ -183,6 +187,7 @@ class GameNotifier extends Notifier<GameState?> {
     final trie = ref.read(trieProvider).value!;
     
     if (trie.contains(upperWord)) {
+      ref.read(audioProvider).playMatch();
       state = state!.copyWith(isProcessing: true, phase: GamePhase.processingMatches);
       
       final combo = ComboDetector(trie).detect(upperWord);
@@ -218,6 +223,7 @@ class GameNotifier extends Notifier<GameState?> {
       }
       
     } else {
+      ref.read(audioProvider).playError();
       int moves = state!.movesLeft - 1;
       state = state!.copyWith(
         currentSelection: [],
@@ -309,6 +315,7 @@ class GameNotifier extends Notifier<GameState?> {
        return;
     }
     
+    ref.read(audioProvider).playJoker();
     await ref.read(ownedJokersProvider.notifier).spendJoker(type.name);
 
     state = state!.copyWith(
