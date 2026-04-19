@@ -45,7 +45,9 @@
       "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/resolvers_test.dart --reporter expanded\")",
       "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test\")",
       "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/game_provider_test.dart\")",
-      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat analyze lib/presentation/widgets/grid_view.dart\")"
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat analyze lib/presentation/widgets/grid_view.dart\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/word_counter_reshuffle_test.dart test/game_provider_test.dart\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat analyze lib/presentation/providers/game_provider.dart\")"
     ]
   }
 }
