@@ -6,6 +6,7 @@ class GameRecord {
   final int wordCount;
   final String longestWord;
   final int durationSeconds;
+  final String username;
 
   const GameRecord({
     required this.id,
@@ -15,6 +16,7 @@ class GameRecord {
     required this.wordCount,
     required this.longestWord,
     required this.durationSeconds,
+    required this.username,
   });
 
   Map<String, dynamic> toMap() {
@@ -26,6 +28,7 @@ class GameRecord {
       'wordCount': wordCount,
       'longestWord': longestWord,
       'durationSeconds': durationSeconds,
+      'username': username,
     };
   }
 
@@ -38,6 +41,7 @@ class GameRecord {
       wordCount: map['wordCount'] as int,
       longestWord: map['longestWord'] as String,
       durationSeconds: map['durationSeconds'] as int,
+      username: map['username'] as String? ?? 'unknown',
     );
   }
 }

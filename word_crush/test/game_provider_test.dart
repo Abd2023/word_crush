@@ -13,6 +13,9 @@ import 'package:word_crush/domain/models/special_power.dart';
 import 'package:word_crush/domain/fsm/game_phase.dart';
 
 import 'package:word_crush/data/repositories/game_history_repository.dart';
+import 'package:word_crush/data/repositories/user_repository.dart';
+import 'package:word_crush/presentation/providers/user_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class MockHistoryRepo implements GameHistoryRepository {
   final List<GameRecord> records = [];
@@ -27,9 +30,21 @@ class MockHistoryRepo implements GameHistoryRepository {
   
   @override
   Box<Map> get box => throw UnimplementedError();
+
+  @override
+  UserRepository get userRepo => throw UnimplementedError();
 }
 
 final mockHistoryProvider = Provider<MockHistoryRepo>((ref) => MockHistoryRepo());
+
+class MockUserRepo implements UserRepository {
+  @override
+  String? getUsername() => 'test_user';
+  @override
+  Future<void> setUsername(String v) async {}
+  @override
+  SharedPreferences get prefs => throw UnimplementedError();
+}
 
 void main() {
   late ProviderContainer container;
@@ -45,6 +60,7 @@ void main() {
     container = ProviderContainer(overrides: [
       trieProvider.overrideWith((ref) => trie),
       gameHistoryRepositoryProvider.overrideWith((ref) => historyRepo),
+      userRepositoryProvider.overrideWith((ref) => MockUserRepo()),
     ]);
   });
 

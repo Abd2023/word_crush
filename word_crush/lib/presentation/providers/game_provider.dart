@@ -18,6 +18,7 @@ import 'package:word_crush/presentation/providers/history_provider.dart';
 import 'package:word_crush/data/models/game_record.dart';
 import 'package:word_crush/core/locale/turkish_locale.dart';
 import 'package:word_crush/domain/powers/joker_resolver.dart';
+import 'package:word_crush/presentation/providers/user_provider.dart';
 
 class GameState {
   final Grid grid;
@@ -225,6 +226,8 @@ class GameNotifier extends Notifier<GameState?> {
     final gs = state!;
     final dur = DateTime.now().difference(gs.startedAt).inSeconds;
     
+    final username = ref.read(userRepositoryProvider).getUsername() ?? 'unknown';
+    
     final rec = GameRecord(
       id: DateTime.now().millisecondsSinceEpoch.toString(),
       dateMillis: DateTime.now().millisecondsSinceEpoch,
@@ -232,7 +235,8 @@ class GameNotifier extends Notifier<GameState?> {
       finalScore: gs.score,
       wordCount: gs.foundWords.length,
       longestWord: gs.longestWord,
-      durationSeconds: dur
+      durationSeconds: dur,
+      username: username,
     );
     ref.read(gameHistoryRepositoryProvider).add(rec);
   }

@@ -20,7 +20,9 @@ void main() {
   test('GoldRepository persists gold and jokers', () async {
     SharedPreferences.setMockInitialValues({});
     final prefs = await SharedPreferences.getInstance();
-    final repo = GoldRepository(prefs);
+    final userRepo = UserRepository(prefs);
+    await userRepo.setUsername('test_user');
+    final repo = GoldRepository(prefs, userRepo);
     
     await repo.addGold(150);
     expect(repo.getGold(), 150);
@@ -37,7 +39,12 @@ void main() {
     final box = await Hive.openBox<Map>('test_history');
     await box.clear();
     
-    final repo = GameHistoryRepository(box);
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final userRepo = UserRepository(prefs);
+    await userRepo.setUsername('test_user');
+    
+    final repo = GameHistoryRepository(box, userRepo);
     final record = GameRecord(
       id: 'abc',
       dateMillis: 1000,
@@ -46,6 +53,7 @@ void main() {
       wordCount: 5,
       longestWord: 'KEDİ',
       durationSeconds: 30,
+      username: 'test_user',
     );
     
     await repo.add(record);
@@ -57,7 +65,7 @@ void main() {
     await box.close();
     
     final reopenedBox = await Hive.openBox<Map>('test_history');
-    final repo2 = GameHistoryRepository(reopenedBox);
+    final repo2 = GameHistoryRepository(reopenedBox, userRepo);
     final results2 = repo2.list();
     
     expect(results2.length, 1);

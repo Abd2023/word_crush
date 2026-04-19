@@ -7,6 +7,9 @@ import 'package:word_crush/presentation/providers/game_provider.dart';
 import 'package:word_crush/presentation/providers/history_provider.dart';
 import 'package:word_crush/data/models/game_record.dart';
 import 'package:word_crush/data/repositories/game_history_repository.dart';
+import 'package:word_crush/data/repositories/user_repository.dart';
+import 'package:word_crush/presentation/providers/user_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:word_crush/domain/models/tile.dart';
 import 'package:word_crush/domain/models/position.dart';
 import 'package:word_crush/domain/models/grid.dart';
@@ -24,6 +27,16 @@ class _MockHistoryRepo implements GameHistoryRepository {
   @override Future<void> add(GameRecord r) async => records.add(r);
   @override List<GameRecord> list() => records;
   @override Box<Map> get box => throw UnimplementedError();
+  @override UserRepository get userRepo => throw UnimplementedError();
+}
+
+class MockUserRepo implements UserRepository {
+  @override
+  String? getUsername() => 'test_user';
+  @override
+  Future<void> setUsername(String v) async {}
+  @override
+  SharedPreferences get prefs => throw UnimplementedError();
 }
 
 /// 3×3 grid:  Row0 = D A L  (the only valid word)
@@ -48,6 +61,7 @@ void main() {
     final container = ProviderContainer(overrides: [
       trieProvider.overrideWith((ref) => trie),
       gameHistoryRepositoryProvider.overrideWith((ref) => mockHistory),
+      userRepositoryProvider.overrideWith((ref) => MockUserRepo()),
     ]);
     addTearDown(container.dispose);
 

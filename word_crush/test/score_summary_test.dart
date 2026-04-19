@@ -61,6 +61,7 @@ final _fixture = [
     wordCount: 12,
     longestWord: 'MANZARA',
     durationSeconds: 324,
+    username: 'test_user',
   ),
   GameRecord(
     id: '2',
@@ -70,6 +71,7 @@ final _fixture = [
     wordCount: 18,
     longestWord: 'KAHRAMAN',
     durationSeconds: 540,
+    username: 'test_user',
   ),
   GameRecord(
     id: '3',
@@ -79,6 +81,7 @@ final _fixture = [
     wordCount: 9,
     longestWord: 'DAL',
     durationSeconds: 225,
+    username: 'test_user',
   ),
 ];
 
