@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:word_crush/core/strings/app_strings.dart';
 
 class ConfirmExitDialog extends StatelessWidget {
   const ConfirmExitDialog({super.key});
@@ -6,16 +7,16 @@ class ConfirmExitDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return AlertDialog(
-      title: const Text('Çıkmak İstiyor musun?'),
-      content: const Text('İlerlemen kaydedilecek. Daha sonra skor tablosundan detaylarını görebilirsin.'),
+      title: const Text(AppStrings.exitTitle),
+      content: const Text(AppStrings.exitBody),
       actions: [
         TextButton(
           onPressed: () => Navigator.of(context).pop(false),
-          child: const Text('İptal'),
+          child: const Text(AppStrings.cancel),
         ),
         FilledButton(
           onPressed: () => Navigator.of(context).pop(true),
-          child: const Text('Evet, Çık'),
+          child: const Text(AppStrings.confirm),
         ),
       ],
     );
