@@ -3,14 +3,17 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:word_crush/presentation/providers/gold_provider.dart';
 import 'package:word_crush/core/constants/joker_catalog.dart';
 
-class MarketScreen extends ConsumerWidget {
+class MarketScreen extends ConsumerStatefulWidget {
   const MarketScreen({super.key});
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<MarketScreen> createState() => _MarketScreenState();
+}
+
+class _MarketScreenState extends ConsumerState<MarketScreen> {
+  @override
+  Widget build(BuildContext context) {
     final goldRepo = ref.watch(goldRepositoryProvider);
-    ref.watch(_updateTickProvider);
-    
     int gold = goldRepo.getGold();
     final owned = goldRepo.getOwnedJokers();
 
@@ -33,7 +36,7 @@ class MarketScreen extends ConsumerWidget {
           final hasOwned = (owned[joker.id.name] ?? 0) > 0;
           final isOneShot = joker.id != JokerType.balik && joker.id != JokerType.tekerlek;
           final canAfford = gold >= joker.price;
-          
+
           final isDisabled = !canAfford || (isOneShot && hasOwned);
 
           return ListTile(
@@ -44,7 +47,7 @@ class MarketScreen extends ConsumerWidget {
                onPressed: isDisabled ? null : () async {
                   await goldRepo.addGold(-joker.price);
                   await goldRepo.addJoker(joker.id.name, 1);
-                  ref.read(_updateTickProvider.notifier).state++;
+                  if (mounted) setState(() {});
                },
                child: const Text('Satın Al'),
              ),
@@ -54,5 +57,3 @@ class MarketScreen extends ConsumerWidget {
     );
   }
 }
-
-final _updateTickProvider = StateProvider<int>((ref) => 0);

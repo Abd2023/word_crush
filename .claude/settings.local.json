@@ -38,7 +38,8 @@
       "Bash(cmd //c \"where flutter\")",
       "Bash(cmd //c \"dir /s /b C:\\\\flutter\\\\bin\\\\flutter.bat\")",
       "Bash(cmd //c \"dir /s /b C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\")",
-      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/persistence_test.dart\")"
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/persistence_test.dart\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat analyze\")"
     ]
   }
 }
