@@ -1,0 +1,259 @@
+import 'dart:math';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:word_crush/domain/models/grid.dart';
+import 'package:word_crush/domain/models/position.dart';
+import 'package:word_crush/domain/fsm/game_phase.dart';
+import 'package:word_crush/domain/commands/action_manager.dart' as am;
+import 'package:word_crush/domain/grid/grid_generator.dart';
+import 'package:word_crush/domain/grid/letter_generator.dart';
+import 'package:word_crush/domain/grid/word_scanner.dart';
+import 'package:word_crush/domain/grid/word_counter.dart';
+import 'package:word_crush/domain/scoring/combo_detector.dart';
+import 'package:word_crush/domain/commands/game_command.dart';
+import 'package:word_crush/core/constants/joker_catalog.dart';
+import 'package:word_crush/presentation/providers/trie_provider.dart';
+import 'package:word_crush/presentation/providers/history_provider.dart';
+import 'package:word_crush/data/models/game_record.dart';
+import 'package:word_crush/core/locale/turkish_locale.dart';
+import 'package:word_crush/domain/powers/joker_resolver.dart';
+
+class GameState {
+  final Grid grid;
+  final int score;
+  final int movesLeft;
+  final List<Position> currentSelection;
+  final String currentWord;
+  final int availableWordCount;
+  final List<String> foundWords;
+  final String longestWord;
+  final DateTime startedAt;
+  final GamePhase phase;
+  final bool isProcessing;
+
+  const GameState({
+    required this.grid,
+    required this.score,
+    required this.movesLeft,
+    this.currentSelection = const [],
+    this.currentWord = '',
+    required this.availableWordCount,
+    this.foundWords = const [],
+    this.longestWord = '',
+    required this.startedAt,
+    this.phase = GamePhase.waitingForInput,
+    this.isProcessing = false,
+  });
+
+  GameState copyWith({
+    Grid? grid,
+    int? score,
+    int? movesLeft,
+    List<Position>? currentSelection,
+    String? currentWord,
+    int? availableWordCount,
+    List<String>? foundWords,
+    String? longestWord,
+    DateTime? startedAt,
+    GamePhase? phase,
+    bool? isProcessing,
+  }) {
+    return GameState(
+      grid: grid ?? this.grid,
+      score: score ?? this.score,
+      movesLeft: movesLeft ?? this.movesLeft,
+      currentSelection: currentSelection ?? this.currentSelection,
+      currentWord: currentWord ?? this.currentWord,
+      availableWordCount: availableWordCount ?? this.availableWordCount,
+      foundWords: foundWords ?? this.foundWords,
+      longestWord: longestWord ?? this.longestWord,
+      startedAt: startedAt ?? this.startedAt,
+      phase: phase ?? this.phase,
+      isProcessing: isProcessing ?? this.isProcessing,
+    );
+  }
+}
+
+class _GameStateShim implements am.GameState {
+  final GameNotifier notifier;
+  _GameStateShim(this.notifier);
+
+  @override
+  void addScore(int delta) {
+    notifier.addScore(delta);
+  }
+
+  @override
+  late final LetterGenerator generator = LetterGenerator(Random());
+}
+
+class GameNotifier extends Notifier<GameState?> {
+  late am.ActionManager _actionManager;
+  
+  @override
+  GameState? build() {
+    return null;
+  }
+
+  void startGame(int gridSize, int moves) {
+    _actionManager = am.ActionManager();
+    final trie = ref.read(trieProvider).value!;
+    final gen = LetterGenerator(Random());
+    final generator = GridGenerator(trie, gen);
+    
+    final grid = generator.generate(gridSize);
+    final count = WordCounter.count(WordScanner(trie).scan(grid));
+    
+    state = GameState(
+      grid: grid,
+      score: 0,
+      movesLeft: moves,
+      availableWordCount: count,
+      startedAt: DateTime.now(),
+    );
+  }
+  
+  void initFromGrid(Grid g, int moves) {
+     // Explicitly exposed for headless unit testing injecting predetermined boards
+     _actionManager = am.ActionManager();
+     final trie = ref.read(trieProvider).value!;
+     state = GameState(
+       grid: g, score: 0, movesLeft: moves, 
+       availableWordCount: WordCounter.count(WordScanner(trie).scan(g)),
+       startedAt: DateTime.now()
+     );
+  }
+
+  void addScore(int delta) {
+    if (state != null) {
+      state = state!.copyWith(score: state!.score + delta);
+    }
+  }
+
+  void onTileTouchStart(Position p) {
+    if (state == null || state!.isProcessing || state!.phase == GamePhase.gameOver) return;
+    state = state!.copyWith(
+      currentSelection: [p],
+      currentWord: state!.grid.at(p)?.letter ?? '',
+      phase: GamePhase.animatingSwipe,
+    );
+  }
+
+  void onTileDrag(Position p) {
+    if (state == null || state!.isProcessing || state!.phase != GamePhase.animatingSwipe) return;
+    
+    final sel = List<Position>.from(state!.currentSelection);
+    if (!sel.contains(p) && state!.grid.at(p) != null) {
+      if (sel.isEmpty || sel.last.neighbors8(state!.grid.rows, state!.grid.cols).contains(p)) {
+        sel.add(p);
+        final word = sel.map((pos) => state!.grid.at(pos)?.letter ?? '').join();
+        state = state!.copyWith(
+          currentSelection: sel,
+          currentWord: word,
+        );
+      }
+    }
+  }
+
+  Future<void> onTileTouchEnd() async {
+    if (state == null || state!.isProcessing || state!.phase != GamePhase.animatingSwipe) return;
+    
+    if (state!.currentSelection.length < 3) {
+      state = state!.copyWith(
+        currentSelection: [],
+        currentWord: '',
+        phase: GamePhase.waitingForInput
+      );
+      return; 
+    }
+
+    final upperWord = trUpper(state!.currentWord);
+    final trie = ref.read(trieProvider).value!;
+    
+    if (trie.contains(upperWord)) {
+      state = state!.copyWith(isProcessing: true, phase: GamePhase.processingMatches);
+      
+      final combo = ComboDetector(trie).detect(upperWord);
+      _actionManager.enqueue(MatchTilesCommand(state!.currentSelection, combo));
+      _actionManager.enqueue(const GravityCommand());
+      _actionManager.enqueue(const SpawnCommand());
+      
+      final newGrid = await _actionManager.run(state!.grid, _GameStateShim(this));
+      
+      final newFound = List<String>.from(state!.foundWords)..add(upperWord);
+      final newLongest = upperWord.length > state!.longestWord.length ? upperWord : state!.longestWord;
+      int newCount = WordCounter.count(WordScanner(trie).scan(newGrid));
+      
+      int moves = state!.movesLeft - 1;
+      
+      state = state!.copyWith(
+        grid: newGrid,
+        currentSelection: [],
+        currentWord: '',
+        movesLeft: moves,
+        foundWords: newFound,
+        longestWord: newLongest,
+        availableWordCount: newCount,
+        isProcessing: false,
+        phase: moves <= 0 ? GamePhase.gameOver : GamePhase.waitingForInput
+      );
+      
+      if (moves <= 0) {
+        _persistGame();
+      }
+      
+    } else {
+      int moves = state!.movesLeft - 1;
+      state = state!.copyWith(
+        currentSelection: [],
+        currentWord: '',
+        movesLeft: moves,
+        phase: moves <= 0 ? GamePhase.gameOver : GamePhase.waitingForInput
+      );
+      if (moves <= 0) {
+        _persistGame();
+      }
+    }
+  }
+
+  void _persistGame() {
+    if (state == null) return;
+    final gs = state!;
+    final dur = DateTime.now().difference(gs.startedAt).inSeconds;
+    
+    final rec = GameRecord(
+      id: DateTime.now().millisecondsSinceEpoch.toString(),
+      dateMillis: DateTime.now().millisecondsSinceEpoch,
+      gridSize: gs.grid.rows,
+      finalScore: gs.score,
+      wordCount: gs.foundWords.length,
+      longestWord: gs.longestWord,
+      durationSeconds: dur
+    );
+    ref.read(gameHistoryRepositoryProvider).add(rec);
+  }
+
+  Future<void> useJoker(JokerType type, {Position? targetA, Position? targetB}) async {
+    if (state == null || state!.isProcessing || state!.phase == GamePhase.gameOver) return;
+    
+    state = state!.copyWith(isProcessing: true, phase: GamePhase.processingMatches);
+    
+    final res = JokerResolver.apply(state!.grid, type, targetA: targetA, targetB: targetB);
+    
+    _actionManager.enqueue(const GravityCommand());
+    _actionManager.enqueue(const SpawnCommand());
+    
+    final newGrid = await _actionManager.run(res.grid, _GameStateShim(this));
+    
+    final trie = ref.read(trieProvider).value!;
+    final newCount = WordCounter.count(WordScanner(trie).scan(newGrid));
+    
+    state = state!.copyWith(
+      grid: newGrid,
+      availableWordCount: newCount,
+      isProcessing: false,
+      phase: GamePhase.waitingForInput
+    );
+  }
+}
+
+final gameProvider = NotifierProvider<GameNotifier, GameState?>(() => GameNotifier());

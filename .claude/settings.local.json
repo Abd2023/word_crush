@@ -40,7 +40,10 @@
       "Bash(cmd //c \"dir /s /b C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat\")",
       "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/persistence_test.dart\")",
       "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat analyze\")",
-      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/action_manager_test.dart\")"
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/action_manager_test.dart\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/resolvers_test.dart\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test test/resolvers_test.dart --reporter expanded\")",
+      "Bash(cmd //c \"C:\\\\src\\\\flutter\\\\bin\\\\flutter.bat test\")"
     ]
   }
 }
