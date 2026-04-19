@@ -13,7 +13,7 @@ class Position {
           col == other.col;
 
   @override
-  int get hashCode => row.hashCode ^ col.hashCode;
+  int get hashCode => Object.hash(row, col);
 
   Iterable<Position> neighbors8(int rows, int cols) sync* {
     for (int r = row - 1; r <= row + 1; r++) {

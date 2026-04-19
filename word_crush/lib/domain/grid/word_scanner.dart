@@ -20,9 +20,11 @@ class WordScanner {
         final tile = grid.at(pos);
         if (tile == null) continue;
 
-        TrieNode? node = trie.walk(tile.letter, trie.root);
+        final TrieNode? node = trie.walk(tile.letter, trie.root);
         if (node != null) {
-          _dfs(grid, pos, node, [pos], trUpper(tile.letter), matches, foundWords);
+          final List<Position> path = [pos];
+          final Set<Position> visited = {pos};
+          _dfs(grid, pos, node, path, visited, trUpper(tile.letter), matches, foundWords);
         }
       }
     }
@@ -34,31 +36,33 @@ class WordScanner {
     Position currentPos,
     TrieNode currentNode,
     List<Position> currentPath,
+    Set<Position> visited,
     String currentWord,
     List<WordMatch> matches,
     Set<String> foundWords,
   ) {
     if (currentNode.isWord && currentWord.length >= 3) {
-      if (!foundWords.contains(currentWord)) {
-        foundWords.add(currentWord);
-        matches.add(WordMatch(path: List.from(currentPath), word: currentWord));
+      if (foundWords.add(currentWord)) {
+        matches.add(WordMatch(path: List.of(currentPath), word: currentWord));
       }
     }
 
     if (currentPath.length >= 12) return;
 
-    for (Position nextPos in currentPos.neighbors8(grid.rows, grid.cols)) {
-      if (currentPath.contains(nextPos)) continue;
+    for (final Position nextPos in currentPos.neighbors8(grid.rows, grid.cols)) {
+      if (visited.contains(nextPos)) continue;
 
       final tile = grid.at(nextPos);
       if (tile == null) continue;
 
-      TrieNode? nextNode = trie.walk(tile.letter, currentNode);
-      if (nextNode != null) {
-        currentPath.add(nextPos);
-        _dfs(grid, nextPos, nextNode, currentPath, currentWord + trUpper(tile.letter), matches, foundWords);
-        currentPath.removeLast();
-      }
+      final TrieNode? nextNode = trie.walk(tile.letter, currentNode);
+      if (nextNode == null) continue;
+
+      currentPath.add(nextPos);
+      visited.add(nextPos);
+      _dfs(grid, nextPos, nextNode, currentPath, visited, currentWord + trUpper(tile.letter), matches, foundWords);
+      currentPath.removeLast();
+      visited.remove(nextPos);
     }
   }
 
