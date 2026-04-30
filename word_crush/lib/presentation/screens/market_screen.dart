@@ -3,6 +3,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_animate/flutter_animate.dart';
 import 'package:word_crush/presentation/providers/gold_provider.dart';
 import 'package:word_crush/core/constants/joker_catalog.dart';
+import 'package:word_crush/presentation/widgets/joker_preview_animation.dart';
 
 class MarketScreen extends ConsumerStatefulWidget {
   const MarketScreen({super.key});
@@ -67,7 +68,7 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              SizedBox(height: 80, child: Center(child: _getJokerAnimation(joker.id))),
+              JokerPreviewAnimation(type: joker.id),
               const SizedBox(height: 24),
               Text(_getJokerDescription(joker.id), textAlign: TextAlign.center, style: const TextStyle(fontSize: 16)),
             ],
@@ -88,44 +89,6 @@ class _MarketScreenState extends ConsumerState<MarketScreen> {
       case JokerType.serbestDegistirme: return "Birbirine temas eden iki harfin yer değiştirilmesini sağlamaktadır.";
       case JokerType.harfKaristirma: return "Bu özellik seçildiğinde gridde bulunan harflerin rastgele bir şekilde karıştırılmasını sağlamaktadır.";
       case JokerType.partiGuclendiricisi: return "Bu özellik seçildiğinde gridde bulunan 10 harf yok edilir ve aşağıya düşer.";
-    }
-  }
-
-  Widget _getJokerAnimation(JokerType type) {
-    switch (type) {
-      case JokerType.balik:
-        return const Icon(Icons.phishing, size: 64, color: Colors.blue)
-               .animate(onPlay: (c) => c.repeat())
-               .shakeX(duration: const Duration(seconds: 1));
-      case JokerType.tekerlek:
-        return const Icon(Icons.cyclone, size: 64, color: Colors.green)
-               .animate(onPlay: (c) => c.repeat())
-               .rotate(duration: const Duration(seconds: 2));
-      case JokerType.lolipop:
-        return const Icon(Icons.cookie, size: 64, color: Colors.pink)
-               .animate(onPlay: (c) => c.repeat())
-               .scale(duration: const Duration(seconds: 1), curve: Curves.easeInOut)
-               .then().scale(duration: const Duration(seconds: 1), begin: const Offset(2, 2), end: const Offset(1, 1));
-      case JokerType.serbestDegistirme:
-        return Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-           const Icon(Icons.square, size: 32, color: Colors.orange)
-             .animate(onPlay: (c) => c.repeat())
-             .moveX(end: 32, duration: const Duration(seconds: 1), curve: Curves.easeInOut)
-             .then().moveX(end: 0, duration: const Duration(seconds: 1), curve: Curves.easeInOut),
-           const Icon(Icons.square, size: 32, color: Colors.purple)
-             .animate(onPlay: (c) => c.repeat())
-             .moveX(end: -32, duration: const Duration(seconds: 1), curve: Curves.easeInOut)
-             .then().moveX(end: 0, duration: const Duration(seconds: 1), curve: Curves.easeInOut)
-        ]);
-      case JokerType.harfKaristirma:
-        return const Icon(Icons.shuffle, size: 64, color: Colors.amber)
-               .animate(onPlay: (c) => c.repeat())
-               .shake(duration: const Duration(seconds: 1));
-      case JokerType.partiGuclendiricisi:
-        return const Icon(Icons.celebration, size: 64, color: Colors.red)
-               .animate(onPlay: (c) => c.repeat())
-               .scaleXY(end: 1.5, duration: const Duration(milliseconds: 500))
-               .then().scaleXY(end: 1/1.5, duration: const Duration(milliseconds: 500));
     }
   }
 }
